@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true" class="auth-content">
+  <main class="auth-shell">
+    <header class="auth-header">
+      <ion-icon name="compass" class="brand-icon"></ion-icon>
+      <h1>Inicia sesion</h1>
+      <p>Bienvenido de nuevo. Gestiona tus alojamientos desde un solo lugar.</p>
+    </header>
+
+    <form class="stack" (ngSubmit)="ingresar()">
+      <label class="field">
+        <span>Correo electronico</span>
+        <ion-input name="email" type="email" [(ngModel)]="email" placeholder="ejemplo@correo.com" required>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+        </ion-input>
+      </label>
+
+      <label class="field">
+        <span>Contrasena</span>
+        <ion-input name="password" type="password" [(ngModel)]="password" placeholder="********" required>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        </ion-input>
+      </label>
+
+      @if (vm.error()) {
+        <p class="error">{{ vm.error() }}</p>
+      }
+
+      <ion-button expand="block" type="submit" [disabled]="vm.loading()">
+        @if (vm.loading()) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          Continuar
+        }
+      </ion-button>
+    </form>
+
+    <footer>
+      <span>No tienes una cuenta?</span>
+      <a routerLink="/registro">Registrarse</a>
+    </footer>
+  </main>
+</ion-content>

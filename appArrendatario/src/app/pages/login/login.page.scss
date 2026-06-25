@@ -1,0 +1,135 @@
+:host {
+  --ion-font-family: Inter, system-ui, sans-serif;
+}
+
+.auth-content {
+  --background: #fcf9f8;
+}
+
+.auth-shell {
+  min-height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: calc(32px + var(--ion-safe-area-top, 0px)) 24px calc(32px + var(--ion-safe-area-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.auth-header {
+  padding: 28px 0 32px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  color: #ba0036;
+  margin-bottom: 28px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #1b1c1c;
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  color: #5d5f5f;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: block;
+  padding: 11px 16px;
+  border: 1px solid #b0b0b0;
+  border-radius: 8px;
+  background: #ffffff;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.field:focus-within {
+  border-color: #1b1c1c;
+  box-shadow: 0 0 0 1px #1b1c1c;
+}
+
+span {
+  display: block;
+  color: #5d5f5f;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+ion-input {
+  --padding-start: 0;
+  --color: #1b1c1c;
+  --placeholder-color: #b0b0b0;
+  --highlight-color-focused: transparent;
+  min-height: 38px;
+  color: #1b1c1c;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+ion-input ion-icon {
+  color: #5d5f5f;
+  margin-right: 8px;
+}
+
+ion-button {
+  --background: #e21e4a;
+  --background-activated: #ba0036;
+  --border-radius: 8px;
+  height: 52px;
+  font-weight: 700;
+}
+
+.error {
+  color: #ba1a1a;
+  font-weight: 600;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 48px;
+  text-align: center;
+  color: #1b1c1c;
+}
+
+footer span {
+  display: inline;
+  color: #1b1c1c;
+  font-size: 14px;
+  text-transform: none;
+}
+
+a {
+  margin-left: 6px;
+  color: #1b1c1c;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (min-width: 700px) {
+  .auth-shell {
+    min-height: calc(100% - 48px);
+    margin-top: 24px;
+    margin-bottom: 24px;
+    border: 1px solid #e5e2e1;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(27, 28, 28, 0.08);
+  }
+}

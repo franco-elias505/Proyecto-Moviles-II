@@ -1,0 +1,181 @@
+<ion-content [fullscreen]="true" class="form-content">
+  <header class="top-bar">
+    <a routerLink="/lugares" aria-label="Volver">
+      <ion-icon name="arrow-back"></ion-icon>
+    </a>
+    <strong>{{ id ? 'Editar lugar' : 'Nuevo lugar' }}</strong>
+    @if (id) {
+      <a [routerLink]="['/lugares', id, 'reservas']" aria-label="Ver reservas">
+        <ion-icon name="calendar-outline"></ion-icon>
+      </a>
+    } @else {
+      <span></span>
+    }
+  </header>
+
+  <main class="form-shell">
+    @if (vm.loading()) {
+      <div class="state"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else {
+      <section class="hero-preview">
+        <img
+          [appRemoteImg]="lugar.fotos[0] || fallback"
+          [fallback]="fallback"
+          [alt]="lugar.nombre || 'Lugar'" />
+        <label class="photo-button">
+          <ion-icon name="camera-outline"></ion-icon>
+          Fotos
+          <input type="file" accept="image/*" multiple (change)="agregarFoto($event)" />
+        </label>
+      </section>
+
+      @if (lugar.fotos.length > 0) {
+        <section class="thumbs">
+          @for (foto of lugar.fotos; track foto; let i = $index) {
+            <button type="button" (click)="quitarFoto(i)" aria-label="Quitar foto">
+              <img [appRemoteImg]="foto" [fallback]="fallback" alt="Foto del lugar" />
+            </button>
+          }
+        </section>
+      }
+
+      <form class="place-form" (ngSubmit)="guardar()">
+        <label class="field wide">
+          <span>Nombre del lugar</span>
+          <ion-input name="nombre" [(ngModel)]="lugar.nombre" required></ion-input>
+        </label>
+
+        <label class="field wide">
+          <span>Descripcion</span>
+          <ion-textarea name="descripcion" [(ngModel)]="lugar.descripcion" rows="4" required></ion-textarea>
+        </label>
+
+        <label class="field">
+          <span>Personas</span>
+          <ion-input name="personas" type="number" min="1" [(ngModel)]="lugar.cantidadPersonas"></ion-input>
+        </label>
+
+        <label class="field">
+          <span>Camas</span>
+          <ion-input name="camas" type="number" min="1" [(ngModel)]="lugar.cantidadCamas"></ion-input>
+        </label>
+
+        <label class="field">
+          <span>Banos</span>
+          <ion-input name="banos" type="number" min="1" [(ngModel)]="lugar.cantidadBanos"></ion-input>
+        </label>
+
+        <label class="field">
+          <span>Habitaciones</span>
+          <ion-input name="habitaciones" type="number" min="1" [(ngModel)]="lugar.cantidadHabitaciones"></ion-input>
+        </label>
+
+        <label class="field checkbox wide">
+          <span>Wi-fi disponible</span>
+          <ion-checkbox name="wifi" [(ngModel)]="lugar.tieneWifi"></ion-checkbox>
+        </label>
+
+        <label class="field">
+          <span>Parqueos</span>
+          <ion-input name="parqueo" type="number" min="0" [(ngModel)]="lugar.parqueoVehiculos"></ion-input>
+        </label>
+
+        <label class="field">
+          <span>Precio noche</span>
+          <ion-input name="precio" type="number" min="0" [(ngModel)]="lugar.precioPorNoche"></ion-input>
+        </label>
+
+        <label class="field">
+          <span>Costo limpieza</span>
+          <ion-input name="limpieza" type="number" min="0" [(ngModel)]="lugar.costoLimpieza"></ion-input>
+        </label>
+
+        <label class="field">
+          <span>Ciudad</span>
+          <ion-input name="ciudad" [(ngModel)]="lugar.ciudad" required></ion-input>
+        </label>
+
+        <section class="map-box wide">
+          <div class="map-title">
+            <div>
+              <span>Ubicacion exacta</span>
+              <strong>Selecciona el punto en el mapa</strong>
+            </div>
+            <ion-button
+              class="locate-button"
+              type="button"
+              fill="clear"
+              [disabled]="ubicacionLoading"
+              (click)="usarUbicacionActual()"
+              aria-label="Usar mi ubicacion actual"
+            >
+              @if (ubicacionLoading) {
+                <ion-spinner name="crescent"></ion-spinner>
+              } @else {
+                <ion-icon name="locate-outline"></ion-icon>
+              }
+            </ion-button>
+          </div>
+          <div
+            #mapCanvas
+            class="map-visual"
+            [class.map-fallback]="mapLoadFailed"
+            (click)="seleccionarUbicacionFallback($event)"
+          >
+            @if (mapLoadFailed) {
+              <div class="fallback-pin">
+                <ion-icon name="location-outline"></ion-icon>
+              </div>
+              <span class="fallback-copy">Google Maps no cargo. Verifica la API key y permite http://localhost en Google Cloud.</span>
+            }
+          </div>
+          @if (direccionSeleccionada) {
+            <p class="selected-address">{{ direccionSeleccionada }}</p>
+          }
+          @if (ubicacionError) {
+            <ion-note class="location-error">{{ ubicacionError }}</ion-note>
+          }
+          <div class="map-fields">
+            <label class="field">
+              <span>Latitud</span>
+              <ion-input
+                name="latitud"
+                type="number"
+                [(ngModel)]="lugar.latitud"
+                (ionChange)="actualizarUbicacionManual()"
+              ></ion-input>
+            </label>
+            <label class="field">
+              <span>Longitud</span>
+              <ion-input
+                name="longitud"
+                type="number"
+                [(ngModel)]="lugar.longitud"
+                (ionChange)="actualizarUbicacionManual()"
+              ></ion-input>
+            </label>
+          </div>
+        </section>
+
+        @if (vm.error()) {
+          <p class="error wide">{{ vm.error() }}</p>
+        }
+
+        <ion-button class="wide" expand="block" type="submit" [disabled]="vm.saving()">
+          @if (vm.saving()) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Guardar
+          }
+        </ion-button>
+
+        @if (id) {
+          <ion-button class="wide secondary" expand="block" fill="outline" [routerLink]="['/lugares', id, 'reservas']">
+            Ver reservas
+          </ion-button>
+        }
+      </form>
+    }
+  </main>
+</ion-content>

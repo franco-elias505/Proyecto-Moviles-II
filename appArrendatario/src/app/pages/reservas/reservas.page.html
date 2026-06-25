@@ -1,0 +1,75 @@
+<ion-content [fullscreen]="true" class="reservas-content">
+  <header class="top-bar">
+    <a [routerLink]="['/lugares', vm.lugar()?.id]" aria-label="Volver">
+      <ion-icon name="arrow-back"></ion-icon>
+    </a>
+    <strong>Reservas Recibidas</strong>
+    <span></span>
+  </header>
+
+  <main class="reservas-shell">
+    @if (vm.loading()) {
+      <div class="state"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (vm.error()) {
+      <p class="error">{{ vm.error() }}</p>
+    } @else {
+      <section class="context">
+        <p>Gestion de alojamiento</p>
+        <h1>{{ vm.lugar()?.nombre }}</h1>
+        <span>Total: {{ vm.reservas().length }} reservas</span>
+      </section>
+
+      @if (vm.reservas().length === 0) {
+        <section class="empty">
+          <h2>Sin reservas todavia</h2>
+          <p>Cuando lleguen reservas para este lugar apareceran aqui.</p>
+        </section>
+      } @else {
+        <section class="reservas-list">
+          @for (reserva of vm.reservas(); track reserva.id ?? reserva.nombreCliente) {
+            <article class="reserva-card">
+              <img
+                [appRemoteImg]="reserva.fotoLugar || vm.lugar()?.fotos?.[0] || fallback"
+                [fallback]="fallback"
+                [alt]="vm.lugar()?.nombre || 'Lugar'" />
+              <div class="reserva-info">
+                <div class="heading">
+                  <h2>{{ reserva.nombreCliente }}</h2>
+                  <span>{{ reserva.noches }} noches</span>
+                </div>
+                <p>
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  {{ reserva.fechaLlegada | date:'dd MMM yyyy' }} - {{ reserva.fechaSalida | date:'dd MMM yyyy' }}
+                </p>
+                <div class="breakdown">
+                  @if (reserva.precioNoches) {
+                    <div class="breakdown-row">
+                      <span>Noches ({{ reserva.noches }})</span>
+                      <span>{{ reserva.precioNoches | currency:'USD':'symbol':'1.0-0' }}</span>
+                    </div>
+                  }
+                  @if (reserva.precioLimpieza) {
+                    <div class="breakdown-row">
+                      <span>Limpieza</span>
+                      <span>{{ reserva.precioLimpieza | currency:'USD':'symbol':'1.0-0' }}</span>
+                    </div>
+                  }
+                  @if (reserva.precioServicio) {
+                    <div class="breakdown-row">
+                      <span>Servicio</span>
+                      <span>{{ reserva.precioServicio | currency:'USD':'symbol':'1.0-0' }}</span>
+                    </div>
+                  }
+                </div>
+                <div class="total">
+                  <small>Precio total</small>
+                  <strong>{{ reserva.precioTotal | currency:'USD':'symbol':'1.0-0' }}</strong>
+                </div>
+              </div>
+            </article>
+          }
+        </section>
+      }
+    }
+  </main>
+</ion-content>

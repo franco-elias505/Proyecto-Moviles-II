@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true" class="places-content">
+  <header class="app-bar">
+    <div>
+      <ion-icon name="home"></ion-icon>
+      <h1>Mis Lugares</h1>
+    </div>
+    <button type="button" (click)="authVm.logout()" aria-label="Cerrar sesion">
+      <ion-icon name="log-out-outline"></ion-icon>
+    </button>
+  </header>
+
+  <main class="places-shell">
+    <section class="title-block">
+      <p class="eyebrow">Gestion de alojamientos</p>
+      <h2>Tus propiedades</h2>
+      <p>Gestiona tus alojamientos y reservas disponibles.</p>
+    </section>
+
+    @if (vm.loading()) {
+      <div class="state"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (vm.error()) {
+      <p class="error">{{ vm.error() }}</p>
+    } @else if (vm.lugares().length === 0) {
+      <section class="empty">
+        <h3>Aun no tienes lugares</h3>
+        <p>Agrega tu primer alojamiento para empezar a recibir reservas.</p>
+        <ion-button routerLink="/lugares/nuevo">Agregar lugar</ion-button>
+      </section>
+    } @else {
+      <section class="places-grid">
+        @for (lugar of vm.lugares(); track lugar.id ?? lugar.nombre) {
+          <article class="place-card" [routerLink]="['/lugares', lugar.id]">
+            <div class="photo-wrap">
+              <img
+                [appRemoteImg]="lugar.fotos[0] || fallback"
+                [fallback]="fallback"
+                [alt]="lugar.nombre || 'Lugar'">
+            </div>
+            <div class="place-info">
+              <div>
+                <h3>{{ lugar.nombre }}</h3>
+                <p><ion-icon name="location-outline"></ion-icon>{{ lugar.ciudad }}</p>
+                <strong>{{ lugar.precioPorNoche | currency:'USD':'symbol':'1.0-0' }} <span>noche</span></strong>
+              </div>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </main>
+
+  <ion-button class="fab" routerLink="/lugares/nuevo" aria-label="Agregar lugar">
+    <ion-icon name="add"></ion-icon>
+  </ion-button>
+</ion-content>
