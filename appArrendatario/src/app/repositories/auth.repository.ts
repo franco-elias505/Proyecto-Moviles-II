@@ -26,10 +26,8 @@ export class AuthRepository {
     const email = request.email.trim();
     const body = {
       email,
-      nombre: request.nombreCompleto.trim(),
-      nombreCompleto: request.nombreCompleto.trim(),
+      nombrecompleto: request.nombreCompleto.trim(),
       password: request.password,
-      contrasena: request.password,
       telefono: request.telefono.trim(),
     };
 

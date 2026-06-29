@@ -71,7 +71,11 @@ export class LugaresViewModel {
           this.cargarMisLugares();
           void this.router.navigateByUrl('/lugares');
         },
-        error: () => this.error.set('No se pudo guardar el lugar o subir sus fotos.'),
+        error: (err) => {
+          console.error('Error al guardar:', err);
+          const msg = err?.error?.message || err?.message || JSON.stringify(err);
+          this.error.set(`No se pudo guardar: ${msg}`);
+        },
       });
   }
 

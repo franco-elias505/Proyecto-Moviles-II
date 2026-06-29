@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { Lugar } from '../models/lugar.model';
 import { ApiService } from '../services/api.service';
 import { NormalizersService } from '../services/normalizers.service';
@@ -12,7 +12,10 @@ export class LugaresRepository {
   porArrendatario(arrendatarioId: number): Observable<Lugar[]> {
     return this.api
       .get<unknown>(`/api/lugares/arrendatario/${arrendatarioId}`)
-      .pipe(map((raw) => this.normalizers.lugares(raw)));
+      .pipe(
+        map((raw) => this.normalizers.lugares(raw)),
+        catchError(() => of([]))
+      );
   }
 
   obtener(id: number): Observable<Lugar> {
@@ -50,7 +53,7 @@ export class LugaresRepository {
       ciudad: lugar.ciudad,
       latitud: String(lugar.latitud ?? ''),
       longitud: String(lugar.longitud ?? ''),
-      
+
     };
 
     if (lugar.id) {

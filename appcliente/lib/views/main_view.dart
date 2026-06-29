@@ -346,9 +346,9 @@ class _BookingPanel extends StatelessWidget {
           TextField(
             controller: ciudadController,
             decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.location_on_outlined),
-              labelText: 'Ciudad',
-              hintText: 'Santa Cruz, La Paz...',
+              prefixIcon: Icon(Icons.search),
+              labelText: 'Buscar',
+              hintText: 'Ciudad, nombre...',
             ),
           ),
           const SizedBox(height: 12),
@@ -618,8 +618,7 @@ class _AdvancedSearchSheet extends StatefulWidget {
 class _AdvancedSearchSheetState extends State<_AdvancedSearchSheet> {
   final _nombre = TextEditingController();
   final _descripcion = TextEditingController();
-  final _precioMin = TextEditingController();
-  final _precioMax = TextEditingController();
+  final _precioNoche = TextEditingController();
   final _camas = TextEditingController();
   final _banos = TextEditingController();
   final _habitaciones = TextEditingController();
@@ -631,8 +630,7 @@ class _AdvancedSearchSheetState extends State<_AdvancedSearchSheet> {
   void dispose() {
     _nombre.dispose();
     _descripcion.dispose();
-    _precioMin.dispose();
-    _precioMax.dispose();
+    _precioNoche.dispose();
     _camas.dispose();
     _banos.dispose();
     _habitaciones.dispose();
@@ -661,17 +659,7 @@ class _AdvancedSearchSheetState extends State<_AdvancedSearchSheet> {
             const SizedBox(height: 16),
             _sheetField(_nombre, 'Nombre'),
             _sheetField(_descripcion, 'Descripcion'),
-            Row(
-              children: [
-                Expanded(
-                  child: _sheetField(_precioMin, 'Precio min', number: true),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _sheetField(_precioMax, 'Precio max', number: true),
-                ),
-              ],
-            ),
+            _sheetField(_precioNoche, 'Precio por noche', number: true),
             Row(
               children: [
                 Expanded(child: _sheetField(_camas, 'Camas', number: true)),
@@ -706,8 +694,7 @@ class _AdvancedSearchSheetState extends State<_AdvancedSearchSheet> {
                       huespedes: widget.baseFilters.huespedes,
                       nombre: _nombre.text.trim(),
                       descripcion: _descripcion.text.trim(),
-                      precioMin: double.tryParse(_precioMin.text.trim()),
-                      precioMax: double.tryParse(_precioMax.text.trim()),
+                      precioMax: double.tryParse(_precioNoche.text.trim()),
                       camas: int.tryParse(_camas.text.trim()),
                       banos: int.tryParse(_banos.text.trim()),
                       habitaciones: int.tryParse(_habitaciones.text.trim()),

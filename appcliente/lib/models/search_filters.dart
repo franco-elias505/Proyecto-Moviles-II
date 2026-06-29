@@ -33,33 +33,21 @@ class SearchFilters {
 
   Map<String, dynamic> toSimpleJson() {
     return {
-      'ciudad': ciudad,
-      'fechaInicio': _formatDate(fechaLlegada),
-      'fechaFin': _formatDate(fechaSalida),
-      'huespedes': huespedes,
-      'cantPersonas': huespedes,
-      'cantidadPersonas': huespedes,
+      'search': ciudad,
     }..removeWhere((_, value) => value == null || value == '');
   }
 
   Map<String, dynamic> toAdvancedJson() {
     return {
-      ...toSimpleJson(),
-      'nombre': nombre,
+      'ciudad': ciudad,
       'descripcion': descripcion,
-      'precioMin': precioMin,
-      'precioMax': precioMax,
+      'cantPersonas': huespedes,
       'cantCamas': camas,
-      'camas': camas,
       'cantBanios': banos,
-      'banos': banos,
       'cantHabitaciones': habitaciones,
-      'habitaciones': habitaciones,
-      'tieneWifi': wifi,
-      'wifi': wifi,
-      'parqueo': parqueo,
+      'tieneWifi': wifi == null ? null : (wifi! ? 1 : 0),
       'cantVehiculosParqueo': vehiculosParqueo,
-      'vehiculosParqueo': vehiculosParqueo,
+      'precioNoche': precioMax,
     }..removeWhere((_, value) => value == null || value == '');
   }
 
